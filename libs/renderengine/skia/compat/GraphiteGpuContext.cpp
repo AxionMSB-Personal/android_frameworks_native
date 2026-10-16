@@ -144,6 +144,10 @@ size_t GraphiteGpuContext::getMaxTextureSize() const {
     return mContext->maxTextureSize();
 };
 
+bool GraphiteGpuContext::supportsProtectedContent() const {
+    return mContext->supportsProtectedContent();
+}
+
 bool GraphiteGpuContext::isAbandonedOrDeviceLost() {
     return mContext->isDeviceLost();
 }

@@ -39,6 +39,7 @@ public:
     }
     size_t getMaxRenderTargetSize() const override;
     size_t getMaxTextureSize() const override;
+    bool supportsProtectedContent() const override;
     bool isAbandonedOrDeviceLost() override;
     bool supportsProtectedContent() const override;
 

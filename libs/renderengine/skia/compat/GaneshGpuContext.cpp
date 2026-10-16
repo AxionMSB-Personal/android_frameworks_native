@@ -98,6 +98,10 @@ size_t GaneshGpuContext::getMaxTextureSize() const {
     return mGrContext->maxTextureSize();
 };
 
+bool GaneshGpuContext::supportsProtectedContent() const {
+    return mGrContext->supportsProtectedContent();
+}
+
 bool GaneshGpuContext::isAbandonedOrDeviceLost() {
     return mGrContext->abandoned();
 }
