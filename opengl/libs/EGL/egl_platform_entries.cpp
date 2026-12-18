@@ -980,12 +980,6 @@ EGLContext eglCreateContextImpl(EGLDisplay dpy, EGLConfig config, EGLContext sha
         if (context != EGL_NO_CONTEXT) {
             // figure out if it's a GLESv1 or GLESv2
             int version = egl_connection_t::GLESv1_INDEX;
-
-#ifdef NV_ANDROID_FRAMEWORK_ENHANCEMENTS
-            if (cnx->egl.eglQueryAPI() == EGL_OPENGL_API)
-                version = egl_connection_t::GLESv2_INDEX;
-#endif
-
             GLint version_value;
             if (findAttribute(attrib_list, EGL_CONTEXT_CLIENT_VERSION, &version_value)) {
                 if (version_value == 2 || version_value == 3) {
@@ -1219,10 +1213,6 @@ __eglMustCastToProperFunctionPointerType eglGetProcAddressImpl(const char* procn
     addr = findBuiltinWrapper(procname);
     if (addr) return addr;
 
-#ifdef NV_ANDROID_FRAMEWORK_ENHANCEMENTS
-    if (gEGLImpl.dso && gEGLImpl.egl.eglGetProcAddress)
-        addr = gEGLImpl.egl.eglGetProcAddress(procname);
-#else
     // this protects accesses to sGLExtensionMap, sGLExtensionSlot, and sGLExtensionSlotMap
     pthread_mutex_lock(&sExtensionMapMutex);
 
@@ -1307,7 +1297,6 @@ __eglMustCastToProperFunctionPointerType eglGetProcAddressImpl(const char* procn
     }
 
     pthread_mutex_unlock(&sExtensionMapMutex);
-#endif
     return addr;
 }
 

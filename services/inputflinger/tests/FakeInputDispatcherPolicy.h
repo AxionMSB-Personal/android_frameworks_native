@@ -152,8 +152,6 @@ public:
 
     std::optional<SensorEvent> getSensorEvent(std::chrono::nanoseconds timeout);
 
-    std::optional<SensorEvent> getSensorEvent(std::chrono::nanoseconds timeout);
-
 private:
     std::mutex mLock;
     std::unique_ptr<InputEvent> mFilteredEvent GUARDED_BY(mLock);
