@@ -14,14 +14,48 @@
  * limitations under the License.
  */
 
-#include "include/gui/DisplayLuts.h"
-
+#include <android-base/stringprintf.h>
 #include <cutils/ashmem.h>
 #include <gui/DisplayLuts.h>
 #include <private/gui/ParcelUtils.h>
+#include <sys/mman.h>
 #include <sys/stat.h>
+#include <algorithm>
 
 namespace android::gui {
+
+void DisplayLuts::dump(std::string& out) const {
+    using android::base::StringAppendF;
+    StringAppendF(&out, "DisplayLuts { fd=%d, offsets=[", fd.get());
+    for (size_t i = 0; i < offsets.size(); ++i) {
+        StringAppendF(&out, "%d%s", offsets[i], (i == offsets.size() - 1 ? "" : ", "));
+    }
+    out.append("], properties=[");
+    for (size_t i = 0; i < lutProperties.size(); ++i) {
+        const auto& entry = lutProperties[i];
+        StringAppendF(&out, "{dim=%d, size=%d, key=%d}%s", entry.dimension, entry.size,
+                      entry.samplingKey, (i == lutProperties.size() - 1 ? "" : ", "));
+    }
+    out.append("]");
+
+    if (isValid()) {
+        size_t maxEndOffset = getMaxEndOffset();
+        size_t bufferSize = static_cast<size_t>(ashmem_get_size_region(fd.get()));
+        float* ptr = (float*)mmap(NULL, bufferSize, PROT_READ, MAP_SHARED, fd.get(), 0);
+        if (ptr != MAP_FAILED) {
+            out.append(", values=[");
+            for (size_t i = 0; i < maxEndOffset; ++i) {
+                StringAppendF(&out, "%f%s", ptr[i], (i == maxEndOffset - 1 ? "" : ", "));
+            }
+            out.append("]");
+            munmap(ptr, bufferSize);
+        } else {
+            out.append(", [mmap failed]");
+        }
+    }
+
+    out.append(" }");
+}
 
 size_t DisplayLuts::Entry::getElementsNeededPerChannel() const {
     if (size <= 0) return 0;
