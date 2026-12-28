@@ -44,7 +44,6 @@ public:
     size_t getMaxTextureSize() const override;
     bool supportsProtectedContent() const override;
     bool isAbandonedOrDeviceLost() override;
-    bool supportsProtectedContent() const override;
 
     void setResourceCacheLimit(size_t maxResourceBytes) override;
     void purgeUnlockedScratchResources() override;

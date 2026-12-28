@@ -222,9 +222,12 @@ void KawaseDarkmoon::blurInto(const sk_sp<SkSurface>& drawSurface, SkISize drawC
     canvas->drawPaint(paint);
 }
 
-sk_sp<SkImage> KawaseDarkmoon::generate(SkiaGpuContext* context, const uint32_t blurRadius,
-                                        const sk_sp<SkImage> input,
-                                        const SkRect& blurRect) const {
+sk_sp<SkImage> KawaseDarkmoon::generateTemporaryImage(SkiaGpuContext* context,
+                                                      const DisplaySettings& display,
+                                                      const uint32_t blurRadius,
+                                                      const sk_sp<SkImage> input,
+                                                      const SkRect& blurRect) const {
+    (void)display;
     SFTRACE_CALL();
     LOG_ALWAYS_FATAL_IF(context == nullptr, "%s: Needs GPU context", __func__);
     LOG_ALWAYS_FATAL_IF(input == nullptr, "%s: Invalid input image", __func__);
